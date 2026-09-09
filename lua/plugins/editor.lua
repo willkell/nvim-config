@@ -245,4 +245,35 @@ return {
 			})
 		end,
 	},
+	{
+		"MagicDuck/grug-far.nvim",
+		-- Note (lazy loading): grug-far.lua defers all it's requires so it's lazy by default
+		-- additional lazy config to defer loading is not really needed...
+		config = function()
+			-- optional setup call to override plugin options
+			-- alternatively you can set options with vim.g.grug_far = { ... }
+			require("grug-far").setup({
+				-- options, see Configuration section below
+				-- there are no required options atm
+			})
+		end,
+	},
+	{
+		"gbprod/yanky.nvim",
+		dependencies = { "folke/snacks.nvim" },
+		keys = {
+			{ "p", "<Plug>(YankyPutAfter)", mode = { "n", "x" }, desc = "Put after" },
+			{ "P", "<Plug>(YankyPutBefore)", mode = { "n", "x" }, desc = "Put before" },
+			{ "gp", "<Plug>(YankyGPutAfter)", mode = { "n", "x" }, desc = "Put after and leave cursor after text" },
+			{ "gP", "<Plug>(YankyGPutBefore)", mode = { "n", "x" }, desc = "Put before and leave cursor after text" },
+			{ "<C-p>", "<Plug>(YankyPreviousEntry)", mode = "n", desc = "Previous yank" },
+			{ "<C-n>", "<Plug>(YankyNextEntry)", mode = "n", desc = "Next yank" },
+			{ "<leader>sy", function() Snacks.picker.yanky() end, mode = { "n", "x" }, desc = "Yank History" },
+		},
+		opts = {
+			system_clipboard = {
+				sync_with_ring = false,
+			},
+		},
+	},
 }
