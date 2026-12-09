@@ -1,5 +1,5 @@
 return {
-	{ "kyazdani42/nvim-web-devicons", Lazy = "true" },
+	{ "nvim-tree/nvim-web-devicons", lazy = true },
 	-- {
 	-- 	"phha/zenburn.nvim",
 	-- 	priority = 1000,
@@ -24,19 +24,21 @@ return {
 		config = function()
 			require("catppuccin").setup({
 				integrations = {
-					alpha = true,
 					blink_cmp = {
 						style = "bordered",
 					},
-					leap = true,
 					mason = true,
-					neotree = true,
 					dap = true,
 					dap_ui = true,
 					nvim_surround = true,
 					ufo = true,
 					rainbow_delimiters = true,
-					telescope = {
+					snacks = {
+						enabled = true,
+					},
+					flash = true,
+					render_markdown = true,
+					mini = {
 						enabled = true,
 					},
 					lsp_trouble = true,

@@ -53,9 +53,6 @@ local copyOrEditConfigFile = function()
 	vim.cmd([[execute "e .dapconfig.lua"]])
 end
 
--- Set completeopt to have a better completion experience
-vim.o.completeopt = "menuone,noselect"
-
 -- dap
 local dap = require("dap")
 dap.adapters.cppdbg = {

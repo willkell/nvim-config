@@ -25,9 +25,11 @@ vim.api.nvim_create_autocmd({ "Filetype" }, {
 				return
 			end
 
+			if not vim.api.nvim_buf_is_valid(event.buf) then
+				return
+			end
 			pcall(vim.treesitter.start, event.buf)
-			vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-			vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+			vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 		end)
 	end,
 })
@@ -63,7 +65,6 @@ return {
 				desc = "LSP actions",
 				callback = function(event)
 					local opts = { buffer = event.buf }
-					vim.keymap.set("n", "K", "<cmd>lua vim.lsp.buf.hover()<cr>", opts)
 					vim.keymap.set("n", "gq", "<cmd>lua vim.diagnostic.open_float()<cr>", opts)
 					vim.keymap.set("n", "gs", "<cmd>lua vim.lsp.buf.signature_help()<cr>", opts)
 					vim.keymap.set("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<cr>", opts)
