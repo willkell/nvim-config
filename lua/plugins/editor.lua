@@ -88,6 +88,7 @@ return {
 					json = { "prettier" },
 					sql = { "sql-formatter" },
 					nix = { "nixfmt" },
+					rust = { "rustfmt"}
 				},
 			})
 		end,
