@@ -11,17 +11,15 @@ vim.api.nvim_create_autocmd({ "Filetype" }, {
 			return
 		end
 
-		local parsers = require("nvim-treesitter.parsers")
-
-		if not parsers[event.match] or not nvim_treesitter.install then
+		local ft = event.match
+		local lang = vim.treesitter.language.get_lang(ft)
+		if not lang or not nvim_treesitter.install or not require("nvim-treesitter.parsers")[lang] then
 			return
 		end
 
-		local ft = vim.bo[event.buf].ft
-		local lang = vim.treesitter.language.get_lang(ft)
 		nvim_treesitter.install({ lang }):await(function(err)
 			if err then
-				vim.notify("Treesitter install error for ft: " .. ft .. " err: " .. err)
+				vim.notify("Treesitter install error for ft: " .. ft .. " (" .. lang .. ") err: " .. err)
 				return
 			end
 
@@ -45,15 +43,7 @@ return {
 						runtime = {
 							version = "LuaJIT",
 						},
-						diagnostics = {
-							globals = { "vim" },
-						},
 						workspace = {
-							library = {
-								vim.env.VIMRUNTIME,
-								vim.fn.stdpath("config"),
-								vim.fn.stdpath("data") .. "/lazy",
-							},
 							checkThirdParty = false,
 						},
 					},
@@ -65,7 +55,6 @@ return {
 				desc = "LSP actions",
 				callback = function(event)
 					local opts = { buffer = event.buf }
-					vim.keymap.set("n", "gq", "<cmd>lua vim.diagnostic.open_float()<cr>", opts)
 					vim.keymap.set("n", "gs", "<cmd>lua vim.lsp.buf.signature_help()<cr>", opts)
 					vim.keymap.set("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<cr>", opts)
 					vim.keymap.set("n", "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<cr>", opts)
@@ -118,9 +107,6 @@ return {
 		opts_extend = { "sources.default" },
 	},
 	{ "rafamadriz/friendly-snippets", event = "InsertEnter" },
-	{ "mfussenegger/nvim-dap", event = "VeryLazy" },
-	{ "rcarriga/nvim-dap-ui", dependencies = { "mfussenegger/nvim-dap", "nvim-neotest/nvim-nio" }, event = "VeryLazy" },
-	{ "theHamsta/nvim-dap-virtual-text", event = "VeryLazy" },
 	{ "folke/lazydev.nvim", ft = "lua" },
 	{
 		"folke/trouble.nvim",

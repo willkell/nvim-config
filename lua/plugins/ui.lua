@@ -28,8 +28,6 @@ return {
 						style = "bordered",
 					},
 					mason = true,
-					dap = true,
-					dap_ui = true,
 					nvim_surround = true,
 					ufo = true,
 					rainbow_delimiters = true,

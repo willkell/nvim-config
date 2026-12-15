@@ -25,7 +25,6 @@ return {
 			})
 		end,
 	},
-	{ "vhyrro/luarocks.nvim", priority = 1000, config = true },
 	{
 		"folke/snacks.nvim",
 		opts = {

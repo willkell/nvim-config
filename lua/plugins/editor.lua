@@ -73,9 +73,11 @@ return {
 				desc = "Format buffer",
 			},
 		},
+		init = function()
+			vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+		end,
 		config = function()
 			require("conform").setup({
-				formatexpr = "v:lua.require'conform'.formatexpr()",
 				formatters_by_ft = {
 					lua = { "stylua" },
 					-- Conform will run multiple formatters sequentially
@@ -95,7 +97,6 @@ return {
 	},
 	{
 		"nvim-neorg/neorg",
-		dependencies = { "luarocks.nvim" },
 		ft = "norg",
 		version = "*",
 		config = function()

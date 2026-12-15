@@ -1,5 +1,12 @@
 return {
-	{ "f-person/git-blame.nvim", lazy = true },
+	{
+		"f-person/git-blame.nvim",
+		lazy = true,
+		init = function()
+			-- blame is shown in lualine instead
+			vim.g.gitblame_display_virtual_text = 0
+		end,
+	},
 	{ "tpope/vim-fugitive", event = "CmdLineEnter" },
 	{
 		"pwntester/octo.nvim",
