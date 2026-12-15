@@ -2,10 +2,8 @@ local opts = { silent = true, remap = false }
 
 local map = vim.keymap.set
 -- better up/down
-map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
-map({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
-map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
-map({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
+map({ "n", "x" }, { "j", "<Down>" }, "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
+map({ "n", "x" }, { "k", "<Up>" }, "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
 -- Move to window using the <ctrl> hjkl keys.
 -- Routed through smart-splits.nvim so the same keys cross seamlessly into
@@ -30,19 +28,26 @@ map("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", { desc = "Move Up" })
 map("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move Down" })
 map("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
--- buffers
+-- buffers ([b / ]b are builtin since 0.11)
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-map("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-map("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-map("n", "<leader>bb", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
-map("n", "<leader>`", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
+map("n", { "<leader>bb", "<leader>`" }, "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 
--- Clear search and stop snippet on escape
+-- Clear search on escape; in Normal mode also clear multicursors (their builtin
+-- clear key, CTRL-L, is taken by smart-splits)
+local mcursor_ns = vim.api.nvim_create_namespace("nvim.multicursor")
 map({ "i", "n", "s" }, "<esc>", function()
 	vim.cmd("noh")
+	if vim.fn.mode() == "n" then
+		local buf = vim.api.nvim_get_current_buf()
+		vim.schedule(function()
+			if vim.api.nvim_buf_is_valid(buf) then
+				vim.api.nvim_buf_clear_namespace(buf, mcursor_ns, 0, -1)
+			end
+		end)
+	end
 	return "<esc>"
-end, { expr = true, desc = "Escape and Clear hlsearch" })
+end, { expr = true, desc = "Escape, clear hlsearch and multicursors" })
 
 -- Add undo break-points
 map("i", ",", ",<c-g>u")
@@ -94,12 +99,8 @@ map({ "n", "v" }, "<leader>D", '"+D') -- delete line
 map("n", "<leader>p", '"+p') -- paste after cursor
 map("n", "<leader>P", '"+P') -- paste before cursor
 
--- Better control backspace
-map({'i', 't'}, '<C-BS>', '<C-w>', { noremap = true })
-map('c', '<C-BS>', '<C-w>', { noremap = true })
--- Fallback for terminals translating Ctrl+Backspace to Ctrl+H
-map({'i', 't'}, '<C-H>', '<C-w>', { noremap = true })
-map('c', '<C-H>', '<C-w>', { noremap = true })
+-- Better control backspace (<C-H> is the fallback for terminals that send Ctrl+H)
+map({ "i", "t", "c" }, { "<C-BS>", "<C-H>" }, "<C-w>")
 
 
 -- diagnostic

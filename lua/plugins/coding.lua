@@ -404,6 +404,8 @@ return {
 			local ai = require("mini.ai")
 			return {
 				n_lines = 500,
+				-- default al/il would shadow 0.13's builtin al/il (buffer/line) textobjects
+				mappings = { around_last = "aL", inside_last = "iL" },
 				custom_textobjects = {
 					o = ai.gen_spec.treesitter({ -- code block
 						a = { "@block.outer", "@conditional.outer", "@loop.outer" },

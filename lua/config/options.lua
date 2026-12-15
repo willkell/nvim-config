@@ -27,6 +27,11 @@ vim.o.mouse = "a"
 vim.o.laststatus = 3
 vim.o.mousemodel = "extend"
 vim.opt.smoothscroll = true
+-- 0.13 refreshes diagnostic `current_line` on CursorHold, which fires after 'updatetime' ms
+vim.o.updatetime = 250
+vim.diagnostic.config({ virtual_text = { current_line = true } })
+-- 0.13's builtin directory browser would open alongside the Snacks explorer
+vim.g.loaded_nvim_dir_plugin = 1
 -- disable netrw for nvimtree
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
