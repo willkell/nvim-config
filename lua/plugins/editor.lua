@@ -55,8 +55,33 @@ return {
 						"lsp_status",
 					},
 				},
+				-- buffer list (replaces the unmaintained bufferline.nvim)
+				tabline = {
+					lualine_a = { { "buffers", symbols = { alternate_file = "" } } },
+					lualine_z = { { "tabs", cond = function() return vim.fn.tabpagenr("$") > 1 end } },
+				},
 				extensions = { "lazy", "mason", "trouble" },
 			})
+
+			-- like bufferline's always_show_bufferline = false: only show with 2+ buffers (or 2+ tabs)
+			local function update_tabline()
+				local many = #vim.fn.getbufinfo({ buflisted = 1 }) > 1 or vim.fn.tabpagenr("$") > 1
+				vim.o.showtabline = many and 2 or 0
+			end
+			vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufWipeout", "BufEnter", "TabNew", "TabClosed" }, {
+				group = vim.api.nvim_create_augroup("lualine_tabline", { clear = true }),
+				callback = function()
+					vim.schedule(update_tabline) -- deleted buffers are still listed until the event finishes
+				end,
+			})
+			vim.api.nvim_create_autocmd("OptionSet", {
+				group = "lualine_tabline",
+				pattern = "buflisted",
+				callback = function()
+					vim.schedule(update_tabline)
+				end,
+			})
+			update_tabline()
 		end,
 	},
 	{
@@ -159,19 +184,6 @@ return {
 		config = function()
 			require("guess-indent").setup({})
 		end,
-	},
-	{
-		"akinsho/bufferline.nvim",
-		event = "VeryLazy",
-		version = "*",
-		dependencies = "nvim-tree/nvim-web-devicons",
-		opts = {
-			options = {
-				always_show_bufferline = false,
-				diagnostics = "nvim_lsp",
-				diagnostics_update_on_event = true,
-			},
-		},
 	},
 	{
 		"MagicDuck/grug-far.nvim",
