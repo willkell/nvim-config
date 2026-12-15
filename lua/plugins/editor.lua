@@ -1,5 +1,3 @@
-local enterFileEvent = { "BufReadPost", "BufNewFile", "BufWritePost" }
-
 return {
 	{
 		"mrjones2014/smart-splits.nvim",
@@ -208,6 +206,7 @@ return {
 			{ "gP", "<Plug>(YankyGPutBefore)", mode = { "n", "x" }, desc = "Put before and leave cursor after text" },
 			{ "<C-p>", "<Plug>(YankyPreviousEntry)", mode = "n", desc = "Previous yank" },
 			{ "<C-n>", "<Plug>(YankyNextEntry)", mode = "n", desc = "Next yank" },
+			---@diagnostic disable-next-line: undefined-field (source is registered by yanky at runtime)
 			{ "<leader>sy", function() Snacks.picker.yanky() end, mode = { "n", "x" }, desc = "Yank History" },
 		},
 		opts = {

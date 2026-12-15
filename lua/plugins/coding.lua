@@ -1,7 +1,7 @@
 local enterFileEvent = { "BufReadPost", "BufNewFile", "BufWritePost" }
 
 -- load treesitter automatically
-vim.api.nvim_create_autocmd({ "Filetype" }, {
+vim.api.nvim_create_autocmd({ "FileType" }, {
 	callback = function(event)
 		-- make sure nvim-treesitter is loaded
 		local ok, nvim_treesitter = pcall(require, "nvim-treesitter")
@@ -114,7 +114,17 @@ return {
 		},
 		opts_extend = { "sources.default" },
 	},
-	{ "folke/lazydev.nvim", ft = "lua" },
+	{
+		"folke/lazydev.nvim",
+		ft = "lua",
+		-- opts is required: without it lazy.nvim never calls setup() and lua_ls doesn't know `vim`
+		opts = {
+			library = {
+				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+				{ path = "snacks.nvim", words = { "Snacks" } },
+			},
+		},
+	},
 	{
 		"folke/trouble.nvim",
 		opts = {}, -- for default options, refer to the configuration section for custom setup.
