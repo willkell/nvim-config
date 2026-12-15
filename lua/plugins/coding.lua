@@ -26,8 +26,16 @@ vim.api.nvim_create_autocmd({ "Filetype" }, {
 			if not vim.api.nvim_buf_is_valid(event.buf) then
 				return
 			end
-			pcall(vim.treesitter.start, event.buf)
+			if not pcall(vim.treesitter.start, event.buf) then
+				return
+			end
 			vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			-- folds were computed by indent before the parser started; recompute them
+			for _, win in ipairs(vim.fn.win_findbuf(event.buf)) do
+				vim.api.nvim_win_call(win, function()
+					vim.cmd("silent! normal! zx")
+				end)
+			end
 		end)
 	end,
 })
@@ -319,7 +327,7 @@ return {
 				mode = { "n", "x", "o" },
 			},
 			{
-				"[s",
+				"[o",
 				function()
 					require("nvim-treesitter-textobjects.move").goto_previous_start("@block.outer", "textobjects")
 				end,
@@ -327,7 +335,7 @@ return {
 				mode = { "n", "x", "o" },
 			},
 			{
-				"]s",
+				"]o",
 				function()
 					require("nvim-treesitter-textobjects.move").goto_next_start("@block.outer", "textobjects")
 				end,
@@ -335,19 +343,19 @@ return {
 				mode = { "n", "x", "o" },
 			},
 			{
-				"[S",
+				"[O",
 				function()
 					require("nvim-treesitter-textobjects.move").goto_previous_end("@block.outer", "textobjects")
 				end,
-				desc = "prev block",
+				desc = "prev block end",
 				mode = { "n", "x", "o" },
 			},
 			{
-				"]S",
+				"]O",
 				function()
 					require("nvim-treesitter-textobjects.move").goto_next_end("@block.outer", "textobjects")
 				end,
-				desc = "next block",
+				desc = "next block end",
 				mode = { "n", "x", "o" },
 			},
 			{
@@ -433,7 +441,7 @@ return {
 			require("mini.ai").setup(opts)
 		end,
 	},
-	{ "Glench/Vim-Jinja2-Syntax" },
+	{ "Glench/Vim-Jinja2-Syntax", ft = { "jinja", "jinja.html" } },
 	{
 		"olimorris/codecompanion.nvim",
 		opts = function()

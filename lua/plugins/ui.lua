@@ -29,7 +29,6 @@ return {
 					},
 					mason = true,
 					nvim_surround = true,
-					ufo = true,
 					rainbow_delimiters = true,
 					snacks = {
 						enabled = true,
