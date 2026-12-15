@@ -23,8 +23,11 @@ return {
 		priority = 1000,
 		config = function()
 			require("catppuccin").setup({
+				-- listed explicitly below; skips scanning installed plugins every startup
+				auto_integrations = false,
 				integrations = {
 					blink_cmp = {
+						enabled = true,
 						style = "bordered",
 					},
 					mason = true,
@@ -39,6 +42,9 @@ return {
 						enabled = true,
 					},
 					lsp_trouble = true,
+					grug_far = true,
+					octo = true,
+					treesitter_context = true,
 				},
 			})
 			vim.cmd([[colorscheme catppuccin]])

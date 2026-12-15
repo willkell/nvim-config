@@ -134,7 +134,15 @@ return {
 			opts = function(_, opts)
 				return vim.tbl_deep_extend("force", opts or {}, {
 					picker = {
-						actions = require("trouble.sources.snacks").actions,
+						-- wrapped so trouble only loads when the action is used, not at startup
+						actions = {
+							trouble_open = {
+								action = function(...)
+									return require("trouble.sources.snacks").actions.trouble_open.action(...)
+								end,
+								desc = "smart-open-with-trouble",
+							},
+						},
 						win = {
 							input = {
 								keys = {
@@ -398,7 +406,22 @@ return {
 		event = "InsertEnter",
 		config = true,
 	},
-	{ "HiPhish/rainbow-delimiters.nvim", event = enterFileEvent },
+	{
+		"HiPhish/rainbow-delimiters.nvim",
+		-- Attaching costs ~25ms per 600 lines, so load after the first screen is drawn
+		event = "VeryLazy",
+		config = function()
+			-- the plugin attaches on FileType, which already fired for buffers opened at startup
+			local config = require("rainbow-delimiters.config")
+			local lib = require("rainbow-delimiters.lib")
+			for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+				local lang = vim.api.nvim_buf_is_loaded(buf) and vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+				if lang and config.enabled_for(lang) and config.enabled_when(buf) then
+					lib.attach(buf)
+				end
+			end
+		end,
+	},
 	{
 		"windwp/nvim-ts-autotag",
 		event = "VeryLazy",
