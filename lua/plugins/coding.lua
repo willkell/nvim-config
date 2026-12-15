@@ -114,7 +114,6 @@ return {
 		},
 		opts_extend = { "sources.default" },
 	},
-	{ "rafamadriz/friendly-snippets", event = "InsertEnter" },
 	{ "folke/lazydev.nvim", ft = "lua" },
 	{
 		"folke/trouble.nvim",
@@ -393,15 +392,6 @@ return {
 	{
 		"windwp/nvim-ts-autotag",
 		event = "VeryLazy",
-		opts = {},
-	},
-	{
-		"lukas-reineke/indent-blankline.nvim",
-		event = enterFileEvent,
-		dependencies = { "HiPhish/rainbow-delimiters.nvim" },
-		main = "ibl",
-		---@module "ibl"
-		---@type ibl.config
 		opts = {},
 	},
 	-- Better text-objects

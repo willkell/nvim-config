@@ -96,46 +96,6 @@ return {
 		end,
 	},
 	{
-		"nvim-neorg/neorg",
-		ft = "norg",
-		version = "*",
-		config = function()
-			require("neorg").setup({
-				load = {
-					["core.defaults"] = {},
-					["core.concealer"] = {},
-					["core.dirman"] = {
-						config = {
-							workspaces = {
-								notes = "~/notes",
-							},
-							default_workspace = "notes",
-						},
-					},
-					["external.interim-ls"] = {
-						config = {
-							completion_provider = {
-								enable = true,
-								documentation = true,
-								categories = false,
-								people = {
-									enable = false,
-									path = "people",
-								},
-							},
-						},
-					},
-				},
-			})
-			vim.wo.foldlevel = 99
-			vim.wo.conceallevel = 2
-		end,
-	},
-	{
-		"benlubas/neorg-interim-ls",
-		ft = "norg",
-	},
-	{
 		"folke/flash.nvim",
 		event = "VeryLazy",
 		---@type Flash.Config

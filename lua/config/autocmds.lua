@@ -48,7 +48,6 @@ vim.api.nvim_create_autocmd("FileType", {
     "grug-far",
     "help",
     "qf",
-    "startuptime",
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false
